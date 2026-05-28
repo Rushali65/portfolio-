@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rushali Gawande — Customer Advisory Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0D1F3C;
+    --navy-mid: #1A3560;
+    --blue: #0057A8;
+    --accent: #0073C6;
+    --gold: #C8923A;
+    --cream: #F7F4EF;
+    --off-white: #FAFAF8;
+    --text: #1A1A2E;
+    --muted: #5A6A7E;
+    --light-line: #DDE3EC;
+    --card-bg: #FFFFFF;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--off-white);
+    color: var(--text);
+    line-height: 1.65;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(13,31,60,0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 48px;
+    height: 60px;
+  }
+  .nav-brand {
+    font-family: 'Playfair Display', serif;
+    color: #fff;
+    font-size: 1rem;
+    letter-spacing: 0.04em;
+  }
+  .nav-links { display: flex; gap: 36px; list-style: none; }
+  .nav-links a {
+    color: rgba(255,255,255,0.65);
+    text-decoration: none;
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: #fff; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    background: var(--navy);
+    display: flex; align-items: center;
+    position: relative;
+    overflow: hidden;
+    padding: 80px 64px 80px;
+  }
+  .hero-grid-bg {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(0,115,198,0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,115,198,0.06) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  .hero-glow {
+    position: absolute;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(0,115,198,0.18) 0%, transparent 70%);
+    top: -100px; right: -100px;
+    pointer-events: none;
+  }
+  .hero-glow2 {
+    position: absolute;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(200,146,58,0.10) 0%, transparent 70%);
+    bottom: -80px; left: 200px;
+    pointer-events: none;
+  }
+  .hero-content { position: relative; z-index: 2; max-width: 800px; }
+  .hero-tag {
+    display: inline-block;
+    background: rgba(0,115,198,0.15);
+    border: 1px solid rgba(0,115,198,0.35);
+    color: #6BAED6;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    border-radius: 3px;
+    margin-bottom: 28px;
+    animation: fadeUp 0.6s ease both;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 6vw, 5.5rem);
+    font-weight: 900;
+    color: #fff;
+    line-height: 1.05;
+    margin-bottom: 24px;
+    animation: fadeUp 0.7s 0.1s ease both;
+  }
+  .hero h1 span { color: var(--gold); }
+  .hero-sub {
+    font-size: 1.1rem;
+    color: rgba(255,255,255,0.6);
+    max-width: 560px;
+    margin-bottom: 44px;
+    font-weight: 300;
+    animation: fadeUp 0.7s 0.2s ease both;
+  }
+  .hero-badges {
+    display: flex; flex-wrap: wrap; gap: 10px;
+    animation: fadeUp 0.7s 0.3s ease both;
+  }
+  .badge {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.14);
+    color: rgba(255,255,255,0.75);
+    font-size: 0.78rem;
+    padding: 7px 16px;
+    border-radius: 2px;
+    font-weight: 500;
+  }
+  .hero-cta {
+    margin-top: 48px;
+    display: flex; gap: 16px;
+    animation: fadeUp 0.7s 0.4s ease both;
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: #fff;
+    padding: 14px 32px;
+    border: none;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    border-radius: 2px;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .btn-primary:hover { background: #005ba6; transform: translateY(-1px); }
+  .btn-ghost {
+    background: transparent;
+    color: rgba(255,255,255,0.65);
+    padding: 14px 32px;
+    border: 1px solid rgba(255,255,255,0.2);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    border-radius: 2px;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .btn-ghost:hover { color: #fff; border-color: rgba(255,255,255,0.5); }
+
+  /* SCROLL INDICATOR */
+  .scroll-line {
+    position: absolute;
+    bottom: 40px; left: 64px;
+    display: flex; align-items: center; gap: 14px;
+    animation: fadeUp 0.7s 0.6s ease both;
+  }
+  .scroll-line span { color: rgba(255,255,255,0.3); font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; }
+  .scroll-bar {
+    width: 50px; height: 1px; background: rgba(255,255,255,0.15);
+    position: relative; overflow: hidden;
+  }
+  .scroll-bar::after {
+    content: '';
+    position: absolute; top: 0; left: -100%;
+    width: 100%; height: 100%;
+    background: var(--accent);
+    animation: scrollSlide 2s ease infinite;
+  }
+
+  /* SECTIONS */
+  section { padding: 96px 64px; }
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--accent);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 3vw, 2.6rem);
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 16px;
+  }
+  .section-intro {
+    font-size: 1rem;
+    color: var(--muted);
+    max-width: 600px;
+    margin-bottom: 56px;
+  }
+
+  /* ABOUT / STORY */
+  .about-section { background: var(--cream); }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    align-items: start;
+    max-width: 1100px;
+  }
+  .about-story p {
+    color: var(--text);
+    font-size: 1rem;
+    margin-bottom: 18px;
+    line-height: 1.75;
+  }
+  .about-story strong { color: var(--navy); }
+  .stat-stack { display: flex; flex-direction: column; gap: 20px; }
+  .stat-card {
+    background: var(--card-bg);
+    border-left: 3px solid var(--accent);
+    padding: 20px 24px;
+    border-radius: 2px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+  }
+  .stat-number { font-family: 'Playfair Display', serif; font-size: 2.2rem; color: var(--navy); font-weight: 900; line-height: 1; }
+  .stat-label { font-size: 0.82rem; color: var(--muted); margin-top: 4px; font-weight: 500; }
+
+  /* EXPERIENCE */
+  .exp-section { background: #fff; }
+  .timeline { max-width: 900px; }
+  .exp-item {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    gap: 32px;
+    margin-bottom: 52px;
+    position: relative;
+  }
+  .exp-item::after {
+    content: '';
+    position: absolute;
+    left: 180px;
+    top: 0; bottom: -52px;
+    width: 1px;
+    background: var(--light-line);
+  }
+  .exp-item:last-child::after { display: none; }
+  .exp-date {
+    text-align: right;
+    padding-top: 4px;
+  }
+  .exp-date .period { font-family: 'DM Mono', monospace; font-size: 0.72rem; color: var(--accent); font-weight: 500; line-height: 1.4; }
+  .exp-date .org { font-size: 0.75rem; color: var(--muted); margin-top: 4px; }
+  .exp-body { padding-left: 32px; position: relative; }
+  .exp-dot {
+    position: absolute;
+    left: -6px; top: 6px;
+    width: 12px; height: 12px;
+    background: var(--accent);
+    border-radius: 50%;
+    border: 2px solid #fff;
+    box-shadow: 0 0 0 3px rgba(0,115,198,0.15);
+  }
+  .exp-role { font-size: 1.05rem; font-weight: 700; color: var(--navy); margin-bottom: 6px; }
+  .exp-company { font-size: 0.82rem; color: var(--muted); margin-bottom: 14px; }
+  .exp-bullets { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .exp-bullets li {
+    font-size: 0.88rem; color: var(--text); line-height: 1.6;
+    padding-left: 18px;
+    position: relative;
+  }
+  .exp-bullets li::before {
+    content: '▸';
+    position: absolute; left: 0;
+    color: var(--accent);
+    font-size: 0.75rem;
+  }
+  .exp-tag-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+  .exp-tag {
+    background: rgba(0,115,198,0.08);
+    color: var(--accent);
+    font-size: 0.7rem;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 2px;
+    letter-spacing: 0.04em;
+  }
+
+  /* PROJECTS */
+  .projects-section { background: var(--cream); }
+  .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; max-width: 1100px; }
+  .project-card {
+    background: #fff;
+    border: 1px solid var(--light-line);
+    border-top: 3px solid var(--navy);
+    padding: 32px;
+    border-radius: 2px;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .project-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(0,0,0,0.08); }
+  .project-card:nth-child(2) { border-top-color: var(--accent); }
+  .project-card:nth-child(3) { border-top-color: var(--gold); }
+  .project-card:nth-child(4) { border-top-color: #2D7A4E; }
+  .project-num { font-family: 'DM Mono', monospace; font-size: 0.65rem; color: var(--muted); letter-spacing: 0.12em; margin-bottom: 12px; }
+  .project-title { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700; color: var(--navy); margin-bottom: 10px; }
+  .project-desc { font-size: 0.85rem; color: var(--muted); line-height: 1.6; margin-bottom: 18px; }
+  .project-outcome { font-size: 0.82rem; color: var(--text); font-weight: 600; padding: 10px 14px; background: var(--cream); border-radius: 2px; }
+  .project-outcome span { color: var(--accent); }
+
+  /* SKILLS */
+  .skills-section { background: var(--navy); }
+  .skills-section .section-label { color: #6BAED6; }
+  .skills-section .section-title { color: #fff; }
+  .skills-section .section-intro { color: rgba(255,255,255,0.5); }
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; max-width: 1100px; }
+  .skill-group {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    padding: 28px;
+    border-radius: 3px;
+  }
+  .skill-group-title {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--gold);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+  }
+  .skill-item { font-size: 0.84rem; color: rgba(255,255,255,0.65); margin-bottom: 8px; padding-left: 14px; position: relative; }
+  .skill-item::before { content: '—'; position: absolute; left: 0; color: rgba(0,115,198,0.6); font-size: 0.7rem; }
+
+  /* KPMG FIT SECTION */
+  .fit-section { background: #fff; }
+  .fit-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; max-width: 1100px; }
+  .fit-card {
+    padding: 28px 24px;
+    border: 1px solid var(--light-line);
+    border-radius: 3px;
+    position: relative;
+    overflow: hidden;
+  }
+  .fit-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent), var(--navy));
+  }
+  .fit-req { font-size: 0.7rem; font-weight: 700; color: var(--muted); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 8px; }
+  .fit-me { font-size: 0.9rem; color: var(--navy); font-weight: 600; margin-bottom: 8px; }
+  .fit-detail { font-size: 0.82rem; color: var(--muted); line-height: 1.6; }
+  .fit-check { color: #2D7A4E; font-size: 1.2rem; margin-bottom: 10px; }
+
+  /* CONTACT */
+  .contact-section {
+    background: var(--navy);
+    text-align: center;
+    padding: 96px 64px;
+  }
+  .contact-section .section-title { color: #fff; margin-bottom: 16px; }
+  .contact-section .section-intro { color: rgba(255,255,255,0.5); max-width: 540px; margin: 0 auto 48px; }
+  .contact-links { display: flex; justify-content: center; gap: 24px; flex-wrap: wrap; }
+  .contact-link {
+    display: flex; align-items: center; gap: 10px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    color: rgba(255,255,255,0.75);
+    text-decoration: none;
+    padding: 14px 24px;
+    border-radius: 2px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    transition: background 0.2s, color 0.2s;
+  }
+  .contact-link:hover { background: rgba(0,115,198,0.25); color: #fff; }
+  .contact-link .icon { font-size: 1rem; }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes scrollSlide {
+    0% { left: -100%; }
+    50% { left: 100%; }
+    100% { left: 100%; }
+  }
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  @media (max-width: 768px) {
+    nav { padding: 0 24px; }
+    .nav-links { display: none; }
+    section { padding: 64px 24px; }
+    .hero { padding: 100px 24px 64px; }
+    .about-grid { grid-template-columns: 1fr; gap: 40px; }
+    .exp-item { grid-template-columns: 1fr; gap: 8px; }
+    .exp-item::after { display: none; }
+    .exp-date { text-align: left; }
+    .exp-body { padding-left: 0; }
+    .exp-dot { display: none; }
+    .scroll-line { display: none; }
+    .hero-cta { flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">Rushali Gawande</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#kpmg">KPMG Fit</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid-bg"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-glow2"></div>
+  <div class="hero-content">
+    <div class="hero-tag">Customer Advisory · Consulting · Rome, Italy</div>
+    <h1>Turning Data Into<br><span>Customer Strategy</span></h1>
+    <p class="hero-sub">MSc graduate with international experience across the UK and India, specializing in customer journey analysis, market intelligence, and data-driven business transformation.</p>
+    <div class="hero-badges">
+      <span class="badge">📊 Market Sizing & Segmentation</span>
+      <span class="badge">🗺️ Customer Journey Mapping</span>
+      <span class="badge">📈 KPI Design & Reporting</span>
+      <span class="badge">🌍 International Experience (UK + India)</span>
+      <span class="badge">🎓 Royal Holloway, University of London</span>
+    </div>
+    <div class="hero-cta">
+      <a href="#kpmg" class="btn-primary">See Why I Fit KPMG</a>
+      <a href="#experience" class="btn-ghost">View Experience</a>
+    </div>
+  </div>
+  <div class="scroll-line">
+    <span>Scroll</span>
+    <div class="scroll-bar"></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about-section" id="about">
+  <div class="section-label">Who I Am</div>
+  <div class="section-title">The Consultant Behind the CV</div>
+  <div class="about-grid reveal">
+    <div class="about-story">
+      <p>I didn't follow a straight path — and that's exactly what makes me valuable in consulting. I moved from Mumbai to London to pursue an <strong>MSc in Information Security at Royal Holloway, University of London</strong>, one of the UK's top-ranked programs for cyber and risk management.</p>
+      <p>While studying, I worked at <strong>Lapland UK</strong> — a high-stakes, luxury customer experience brand serving thousands of international families during peak season. There, I learned what "customer journey" really means when it's live, emotional, and there's zero room for error.</p>
+      <p>After returning to India, I completed a <strong>Business Analytics program at Finlatics</strong>, where I applied KPI frameworks, client segmentation, and process optimization to real consulting scenarios — exactly the work KPMG's Customer Advisory team does every day.</p>
+      <p>I'm now ready to bring this multicultural, analytical, and client-focused skillset to <strong>Rome</strong>. I am actively learning Italian and deeply excited to grow within KPMG's European consulting environment.</p>
+    </div>
+    <div class="stat-stack">
+      <div class="stat-card">
+        <div class="stat-number">2</div>
+        <div class="stat-label">Countries of study & work experience (UK + India)</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">7</div>
+        <div class="stat-label">Industry consulting simulations completed (Mastercard, Tata, DLA Piper, AWS…)</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">95%</div>
+        <div class="stat-label">Client escalation resolution rate — within 24-hour SLA</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">10+</div>
+        <div class="stat-label">Strategic frameworks, audit tools & KPI dashboards built</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="exp-section" id="experience">
+  <div class="section-label">Career Timeline</div>
+  <div class="section-title">Where I've Learned to Consult</div>
+  <p class="section-intro">Each role has built a distinct consulting muscle — from live customer experience to data-led business analysis.</p>
+
+  <div class="timeline reveal">
+
+    <div class="exp-item">
+      <div class="exp-date">
+        <div class="period">Sep 2024<br>Nov 2024</div>
+        <div class="org">Mumbai, India</div>
+      </div>
+      <div class="exp-body">
+        <div class="exp-dot"></div>
+        <div class="exp-role">Business Analyst — Risk & Client Strategy</div>
+        <div class="exp-company">Finlatics Business Analytics Program</div>
+        <ul class="exp-bullets">
+          <li>Conducted customer segmentation and quantitative market analysis across 10+ client scenarios — identifying growth opportunities and competitive differentiators.</li>
+          <li>Mapped end-to-end service delivery workflows, identifying friction points and recommending process improvements that reduced onboarding time by 30%.</li>
+          <li>Built executive KPI dashboards tracking 100+ remediation actions, achieving 95% on-time closure; synthesized Voice of the Customer data into actionable reports.</li>
+          <li>Collaborated across 5+ teams in 3 time zones — delivering consulting deliverables with zero escalations throughout the engagement.</li>
+        </ul>
+        <div class="exp-tag-row">
+          <span class="exp-tag">Market Analysis</span>
+          <span class="exp-tag">Customer Segmentation</span>
+          <span class="exp-tag">KPI Reporting</span>
+          <span class="exp-tag">Process Optimization</span>
+          <span class="exp-tag">Stakeholder Management</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-date">
+        <div class="period">Oct 2023<br>Jan 2024</div>
+        <div class="org">London, UK</div>
+      </div>
+      <div class="exp-body">
+        <div class="exp-dot"></div>
+        <div class="exp-role">Customer Experience Associate</div>
+        <div class="exp-company">Lapland UK — Premium Seasonal Experience Brand</div>
+        <ul class="exp-bullets">
+          <li>Delivered end-to-end customer experience for 1,000s of international families — observing live customer journeys and identifying pain points at every touchpoint.</li>
+          <li>Resolved 95% of escalated customer concerns within 24-hour SLA — demonstrating client empathy, structured problem-solving, and calm under pressure.</li>
+          <li>Coordinated 8+ cross-functional stakeholders to streamline service delivery, cutting internal reporting cycle time by 40%.</li>
+          <li>Operated in a high-pressure, multicultural environment — strengthening the communication and adaptability skills essential to a consulting career.</li>
+        </ul>
+        <div class="exp-tag-row">
+          <span class="exp-tag">Customer Journey</span>
+          <span class="exp-tag">Voice of Customer</span>
+          <span class="exp-tag">SLA Management</span>
+          <span class="exp-tag">Cross-cultural Comms</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-date">
+        <div class="period">2022 – 2024</div>
+        <div class="org">London, UK</div>
+      </div>
+      <div class="exp-body">
+        <div class="exp-dot"></div>
+        <div class="exp-role">MSc Information Security Student</div>
+        <div class="exp-company">Royal Holloway, University of London</div>
+        <ul class="exp-bullets">
+          <li>Focused on Risk Management & Business Continuity — not purely technical, but business-aligned security strategy and decision-making.</li>
+          <li>Dissertation: Designed a full network security architecture with ROI modelling and executive business case development.</li>
+          <li>Studied and lived independently in the UK — demonstrating the academic rigour, resilience, and cultural fluency needed for a consulting career in Europe.</li>
+        </ul>
+        <div class="exp-tag-row">
+          <span class="exp-tag">Risk Management</span>
+          <span class="exp-tag">Business Continuity</span>
+          <span class="exp-tag">Financial Modelling</span>
+          <span class="exp-tag">International Education</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="projects-section" id="projects">
+  <div class="section-label">Strategic Work</div>
+  <div class="section-title">Projects That Prove the Thinking</div>
+  <p class="section-intro">From consulting simulations to academic research — each project demonstrates skills directly relevant to Customer Advisory work.</p>
+
+  <div class="projects-grid">
+
+    <div class="project-card reveal">
+      <div class="project-num">PROJECT 01</div>
+      <div class="project-title">Mastercard — Business Process Redesign</div>
+      <div class="project-desc">Analysed a fictional business unit's inefficiencies using structured frameworks. Identified bottlenecks, benchmarked against industry norms, and prioritized digital transformation initiatives with estimated ROI.</div>
+      <div class="project-outcome">Key output: <span>Prioritized roadmap with cost-benefit analysis</span></div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-num">PROJECT 02</div>
+      <div class="project-title">DLA Piper — GDPR Customer Data Advisory</div>
+      <div class="project-desc">Mapped a corporate client's complete data lifecycle, identified GDPR compliance gaps, and designed a governance framework with a phased implementation plan for the compliance team.</div>
+      <div class="project-outcome">Key output: <span>End-to-end data governance roadmap</span></div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-num">PROJECT 03</div>
+      <div class="project-title">MSc Dissertation — Security Investment ROI</div>
+      <div class="project-desc">Designed an enterprise network security architecture and built a full financial model quantifying the ROI of security investments for C-suite stakeholders. 15,000-word strategic report with business case development.</div>
+      <div class="project-outcome">Key output: <span>Executive business case with financial projections</span></div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-num">PROJECT 04</div>
+      <div class="project-title">Finlatics — Client KPI Dashboard System</div>
+      <div class="project-desc">Designed a centralized reporting system tracking 100+ client remediation actions with real-time KPI visibility. Framework adopted across 5+ client engagements, improving service delivery efficiency by 25%.</div>
+      <div class="project-outcome">Key output: <span>25% efficiency improvement, 95% SLA adherence</span></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="skills-section" id="skills">
+  <div class="section-label">Capabilities</div>
+  <div class="section-title">What I Bring to the Table</div>
+  <p class="section-intro">A blend of analytical rigour, client empathy, and digital channel literacy — built for the Customer Advisory role.</p>
+
+  <div class="skills-grid">
+    <div class="skill-group reveal">
+      <div class="skill-group-title">Customer Strategy</div>
+      <div class="skill-item">Customer Journey Mapping</div>
+      <div class="skill-item">Market Sizing & Segmentation</div>
+      <div class="skill-item">Voice of Customer (VOC) Analysis</div>
+      <div class="skill-item">Competitive Benchmarking</div>
+      <div class="skill-item">Pain Point Identification</div>
+    </div>
+    <div class="skill-group reveal">
+      <div class="skill-group-title">Data & Analytics</div>
+      <div class="skill-item">Advanced Excel & Dashboards</div>
+      <div class="skill-item">SQL (querying & analysis)</div>
+      <div class="skill-item">Python (data manipulation)</div>
+      <div class="skill-item">KPI Design & Reporting</div>
+      <div class="skill-item">Cost-Benefit & ROI Modelling</div>
+    </div>
+    <div class="skill-group reveal">
+      <div class="skill-group-title">Digital Channels</div>
+      <div class="skill-item">Digital Marketing Strategy</div>
+      <div class="skill-item">Social Media Channel Analysis</div>
+      <div class="skill-item">E-commerce Strategy Basics</div>
+      <div class="skill-item">CX Technology Landscape</div>
+      <div class="skill-item">Omnichannel Journey Design</div>
+    </div>
+    <div class="skill-group reveal">
+      <div class="skill-group-title">Consulting Tools</div>
+      <div class="skill-item">Business Case Development</div>
+      <div class="skill-item">Process Mapping & Re-engineering</div>
+      <div class="skill-item">Agile & Design Thinking</div>
+      <div class="skill-item">Executive Presentations (PPT)</div>
+      <div class="skill-item">Cross-functional Stakeholder Mgmt</div>
+    </div>
+    <div class="skill-group reveal">
+      <div class="skill-group-title">Languages</div>
+      <div class="skill-item">English — Fluent (study & work in UK)</div>
+      <div class="skill-item">Italian — Beginner (actively learning)</div>
+      <div class="skill-item">Hindi — Native</div>
+      <div class="skill-item">Marathi — Native</div>
+    </div>
+    <div class="skill-group reveal">
+      <div class="skill-group-title">Certifications</div>
+      <div class="skill-item">ISO/IEC 27001:2022 Lead Auditor</div>
+      <div class="skill-item">Risk Management Professional</div>
+      <div class="skill-item">Innovation in Business (Agile)</div>
+      <div class="skill-item">TCS iON Young Professional</div>
+      <div class="skill-item">AWS Fundamentals</div>
+    </div>
+  </div>
+</section>
+
+<!-- KPMG FIT -->
+<section class="fit-section" id="kpmg">
+  <div class="section-label">KPMG Customer Advisory · Rome</div>
+  <div class="section-title">Why I Am the Right Hire</div>
+  <p class="section-intro">The job description listed specific requirements. Here is exactly how I meet each one.</p>
+
+  <div class="fit-grid">
+    <div class="fit-card reveal">
+      <div class="fit-check">✅</div>
+      <div class="fit-req">Requirement: Excellent master's degree (Business, Engineering or Marketing)</div>
+      <div class="fit-me">MSc Information Security — Royal Holloway, University of London</div>
+      <div class="fit-detail">Top-ranked UK university; degree focused on Risk Management & Business Continuity — a strategic, business-aligned discipline. Studied in English, abroad, independently.</div>
+    </div>
+    <div class="fit-card reveal">
+      <div class="fit-check">✅</div>
+      <div class="fit-req">Requirement: Confident with numbers, big data, and quantitative analysis</div>
+      <div class="fit-me">Built KPI systems, ROI models & dashboards tracking 100+ data points</div>
+      <div class="fit-detail">Advanced Excel, SQL, Python; designed financial models for MSc dissertation; built multi-client KPI dashboards at Finlatics with measurable business outcomes.</div>
+    </div>
+    <div class="fit-card reveal">
+      <div class="fit-check">✅</div>
+      <div class="fit-req">Requirement: Customer Journey Mapping & 'moments of truth'</div>
+      <div class="fit-me">Mapped journeys both theoretically and in live customer-facing roles</div>
+      <div class="fit-detail">At Lapland UK, I experienced the customer journey from the inside. At Finlatics, I mapped client service workflows. I understand this work from both the strategic and experiential side.</div>
+    </div>
+    <div class="fit-card reveal">
+      <div class="fit-check">✅</div>
+      <div class="fit-req">Requirement: Digital marketing channel analysis (Search, Social, Mobile)</div>
+      <div class="fit-me">Digital channel strategy studied and applied in business analytics program</div>
+      <div class="fit-detail">Analysed channel performance across customer journeys, with exposure to Social Media, Mobile, and E-commerce strategy frameworks during consulting simulations.</div>
+    </div>
+    <div class="fit-card reveal">
+      <div class="fit-check">✅</div>
+      <div class="fit-req">Requirement: Excellent knowledge of English + international experience</div>
+      <div class="fit-me">Fluent English. Lived and worked independently in London for 1.5 years</div>
+      <div class="fit-detail">Studied a full MSc in English at a prestigious UK university; worked professionally in London; currently learning Italian with genuine commitment to building a career in Rome.</div>
+    </div>
+    <div class="fit-card reveal">
+      <div class="fit-check">✅</div>
+      <div class="fit-req">Requirement: Define market trends, competitor benchmarking, action plans</div>
+      <div class="fit-me">Applied competitive benchmarking & prioritized roadmaps in 7 simulations</div>
+      <div class="fit-detail">Mastercard simulation: identified differentiating opportunities through structured variance analysis. Tata simulation: built strategic risk mitigation roadmap with executive buy-in framework.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="section-label" style="color:#6BAED6;">Get In Touch</div>
+  <div class="section-title">Let's Talk, KPMG Rome</div>
+  <p class="section-intro">I am available immediately and fully open to relocating to Rome. I'd love to discuss how I can contribute to the Customer Advisory team.</p>
+  <div class="contact-links">
+    <a href="mailto:gawanderushali102@gmail.com" class="contact-link">
+      <span class="icon">✉</span> gawanderushali102@gmail.com
+    </a>
+    <a href="tel:+919930553046" class="contact-link">
+      <span class="icon">📱</span> +91 9930553046
+    </a>
+    <a href="https://linkedin.com/in/rushali-gawande" target="_blank" class="contact-link">
+      <span class="icon">🔗</span> linkedin.com/in/rushali-gawande
+    </a>
+    <a href="https://github.com/Rushali65" target="_blank" class="contact-link">
+      <span class="icon">⚙</span> github.com/Rushali65
+    </a>
+  </div>
+</section>
+
+<script>
+  // Intersection Observer for reveal animations
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
